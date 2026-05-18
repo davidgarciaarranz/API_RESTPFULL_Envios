@@ -1,15 +1,19 @@
 package com.gregorio.practica5.service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.gregorio.practica5.dto.PeticionEnvioDto;
+import com.gregorio.practica5.dto.EnvioDto;
+import com.gregorio.practica5.dto.UbicacionDto;
 import com.gregorio.practica5.entity.PeticionEnvio;
+import com.gregorio.practica5.entity.Ubicacion;
 import com.gregorio.practica5.mapper.MapperSolicitudDto;
 import com.gregorio.practica5.repository.EnvioRepository;
+import com.gregorio.practica5.repository.SolicitanteRespository;
 
 @Service
 public class EnvioServiceImpl implements EnvioService {
@@ -20,28 +24,57 @@ public class EnvioServiceImpl implements EnvioService {
     @Autowired
     private MapperSolicitudDto mapper;
 
+    @Autowired
+    private SolicitanteRespository solicitanteRepo;
+
     @Override
-    public List<PeticionEnvioDto> findAllPedidos() {
+    public List<EnvioDto> findAllPedidos() {
         return repo.findAll()
                 .stream()
-                .map(mapper::toDto)
+                .map(mapper::toDTO)
                 .toList();
     }
 
     @Override
-    public String hacerPedido(PeticionEnvioDto pedido) {
-        // genera codigo
-        String codigo;
-        do {
-            codigo = UUID.randomUUID().toString();
-        } while (repo.existeCodigo(codigo));// codigo libre
+    public String hacerPedido(EnvioDto pedido) {
+        // 1. Mapeamos el DTO a la Entidad
+        PeticionEnvio envio = mapper.toEntity(pedido);
 
-        // dto -> entity
-        // guardar
-        PeticionEnvio pd;
-        // return codigo
-        // TODO Auto-generated method stub
-        return codigo;
+        // 2. Generamos código único y fecha de creación
+        envio.setCodigoEnvio(UUID.randomUUID().toString());
+        envio.setCreacion(LocalDateTime.now());
+
+        // 3. Evitamos duplicar solicitantes buscando si ya existe el DNI
+        solicitanteRepo.findByDni(pedido.getSolicitante().getDni())
+                .ifPresent(envio::setSolicitante);
+
+        // 4. Guardamos todo de golpe
+        repo.save(envio);
+        return envio.getCodigoEnvio();
     }
 
+    @Override
+    public EnvioDto actualizarDestino(String codigo, UbicacionDto dto) {
+        // buscamos envio
+        PeticionEnvio envio = repo.findByCodigoEnvio(codigo)
+                .orElseThrow(() -> new RuntimeException("Envío no encontrado: " + codigo));
+        // Si existe, actualizamos sus campos de destino
+        Ubicacion destino = envio.getDirDestino();
+        destino.setDireccion(dto.getDireccion());
+        destino.setCiudad(dto.getCiudad());
+        destino.setContactoNom(dto.getNomContacto());
+        destino.setContactoTlf(dto.getTlfcontacto());
+
+        repo.save(envio);
+        return mapper.toDTO(envio);
+    }
+
+    @Override
+    public void borrarPedido(String codigo) {
+        if (repo.existsByCodigoEnvio(codigo)) {
+            PeticionEnvio envio = repo.findByCodigoEnvio(codigo)
+                    .orElseThrow(() -> new RuntimeException("Envío no encontrado"));
+            repo.delete(envio);
+        }
+    }
 }

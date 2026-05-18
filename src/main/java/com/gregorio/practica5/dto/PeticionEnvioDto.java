@@ -16,7 +16,6 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-@Component
 public class PeticionEnvioDto {
 
     // envio (solo en respuesta)

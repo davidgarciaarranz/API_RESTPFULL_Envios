@@ -9,7 +9,7 @@ import com.gregorio.practica5.entity.PeticionEnvio;
 @Repository
 public interface EnvioRepository extends JpaRepository<PeticionEnvio, Long> {
     // findall, put, delete, finfid...
-    Optional<PeticionEnvio> findByCodigo(String codigo);
+    Optional<PeticionEnvio> findByCodigoEnvio(String codigoEnvio);
 
-    boolean existeCodigo(String codigo);
+    boolean existsByCodigoEnvio(String codigoEnvio);
 }

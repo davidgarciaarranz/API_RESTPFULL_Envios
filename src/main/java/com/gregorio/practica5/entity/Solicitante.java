@@ -33,7 +33,6 @@ public class Solicitante {
     private String dni;
 
     @Column(nullable = false)
-    private Integer telefono;
+    private String telefono;
 
 }
-

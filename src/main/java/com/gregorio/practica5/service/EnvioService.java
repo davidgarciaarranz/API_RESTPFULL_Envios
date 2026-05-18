@@ -4,15 +4,19 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import com.gregorio.practica5.dto.PeticionEnvioDto;
+import com.gregorio.practica5.dto.EnvioDto;
+import com.gregorio.practica5.dto.UbicacionDto;
 
 @Service
 public interface EnvioService {
 
     // encontrar todos
-    List<PeticionEnvioDto> findAllPedidos();
+    List<EnvioDto> findAllPedidos();
 
     // hacer pedd
-    String hacerPedido(PeticionEnvioDto pedido);
+    String hacerPedido(EnvioDto pedido);
 
+    EnvioDto actualizarDestino(String codigo, UbicacionDto dto);
+
+    void borrarPedido(String codigo);
 }

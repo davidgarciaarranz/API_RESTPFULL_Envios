@@ -1,6 +1,8 @@
 package com.gregorio.practica5.entity;
 
 import java.time.LocalDateTime;
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -36,18 +38,17 @@ public class PeticionEnvio {
     @Column(nullable = false)
     private LocalDateTime creacion;
 
-    @ManyToOne
+    @ManyToOne(cascade = { CascadeType.PERSIST, CascadeType.MERGE })
     @JoinColumn(name = "solicitante_id", nullable = false)
     private Solicitante solicitante;
 
-    // origen
-    @ManyToOne
-    @JoinColumn(name = "origen_id", nullable = false) // FK id de ub origen
+    // Para el origen:
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "origen_id", nullable = false)
     private Ubicacion dirOrigen;
-
-    // destino
-    @ManyToOne
-    @JoinColumn(name = "destino_id", nullable = false) // FK id de ub destino
+    // Para el destino:
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "destino_id", nullable = false)
     private Ubicacion dirDestino;
 
     @Column(nullable = true)
