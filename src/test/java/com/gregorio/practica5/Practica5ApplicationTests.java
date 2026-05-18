@@ -1,13 +1,14 @@
-package com.gregorio.practica4;
+package com.gregorio.practica5;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class Practica4ApplicationTests {
+class Practica5ApplicationTests {
 
 	@Test
 	void contextLoads() {
 	}
 
 }
+

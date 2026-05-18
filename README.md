@@ -1,4 +1,4 @@
-# Práctica 4 - Sistema de Gestión de Envíos
+# Práctica 5 - Sistema de Gestión de Envíos
 
 ## ¿Qué es?
 
@@ -29,7 +29,7 @@ Es una aplicación web simple construida con **Spring Boot** que gestiona solici
 ```
 src/
 ├── main/
-│   ├── java/com/gregorio/practica4/
+│   ├── java/com/gregorio/practica5/
 │   │   ├── controller/      → Endpoints REST
 │   │   ├── service/         → Lógica de negocio
 │   │   ├── entity/          → Modelos de base de datos
@@ -55,4 +55,4 @@ La base de datos estará disponible en http://localhost:8090/h2-console/login.do
 
 ---
 
-*Proyecto de práctica 4 - Gestión de envíos con Spring Boot*
+*Proyecto de práctica 5 - Gestión de envíos con Spring Boot*
