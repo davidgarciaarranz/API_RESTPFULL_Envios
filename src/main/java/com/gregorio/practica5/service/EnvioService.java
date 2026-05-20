@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import com.gregorio.practica5.dto.EnvioDto;
+import com.gregorio.practica5.dto.BusquedaDeEnvioDto;
 import com.gregorio.practica5.dto.UbicacionDto;
 
 @Service
@@ -19,4 +20,6 @@ public interface EnvioService {
     EnvioDto actualizarDestino(String codigo, UbicacionDto dto);
 
     void borrarPedido(String codigo);
+
+    List<EnvioDto> getEnvios(BusquedaDeEnvioDto filtro);
 }

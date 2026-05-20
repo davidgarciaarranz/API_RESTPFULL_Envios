@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.gregorio.practica5.dto.EnvioDto;
+import com.gregorio.practica5.dto.BusquedaDeEnvioDto;
 import com.gregorio.practica5.dto.UbicacionDto;
 import com.gregorio.practica5.entity.PeticionEnvio;
 import com.gregorio.practica5.entity.Ubicacion;
@@ -30,6 +31,14 @@ public class EnvioServiceImpl implements EnvioService {
     @Override
     public List<EnvioDto> findAllPedidos() {
         return repo.findAll()
+                .stream()
+                .map(mapper::toDTO)
+                .toList();
+    }
+
+    @Override
+    public List<EnvioDto> getEnvios(BusquedaDeEnvioDto filtro) {
+        return repo.buscar(filtro)
                 .stream()
                 .map(mapper::toDTO)
                 .toList();
