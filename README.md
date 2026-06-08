@@ -1,4 +1,4 @@
-# Práctica 5 - Sistema de Gestión de Envíos
+# Sistema de Gestión de Envíos
 
 ## ¿Qué es?
 

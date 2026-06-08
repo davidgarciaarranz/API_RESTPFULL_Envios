@@ -46,18 +46,18 @@ public class EnvioServiceImpl implements EnvioService {
 
     @Override
     public String hacerPedido(EnvioDto pedido) {
-        // 1. Mapeamos el DTO a la Entidad
+        // Mapeamos el DTO a la Entidad
         PeticionEnvio envio = mapper.toEntity(pedido);
 
-        // 2. Generamos código único y fecha de creación
+        // Generamos código único y fecha de creación
         envio.setCodigoEnvio(UUID.randomUUID().toString());
         envio.setCreacion(LocalDateTime.now());
 
-        // 3. Evitamos duplicar solicitantes buscando si ya existe el DNI
+        // Evitamos duplicar solicitantes buscando si ya existe el DNI
         solicitanteRepo.findByDni(pedido.getSolicitante().getDni())
                 .ifPresent(envio::setSolicitante);
 
-        // 4. Guardamos todo de golpe
+        // Guardamos todo de golpe
         repo.save(envio);
         return envio.getCodigoEnvio();
     }
